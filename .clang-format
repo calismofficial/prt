@@ -1,0 +1,21 @@
+BasedOnStyle: Microsoft
+Language: Cpp
+
+BreakBeforeBraces: Allman
+SpacesInBracedInitializers: true
+
+IndentWidth: 2
+TabWidth: 2
+UseTab: Never
+
+Cpp11BracedListStyle: false
+
+BreakConstructorInitializers: BeforeComma
+ConstructorInitializerIndentWidth: 2
+ContinuationIndentWidth: 2
+PackConstructorInitializers: Never
+
+AccessModifierOffset: -2
+
+PointerAlignment: Left
+ReferenceAlignment: Left

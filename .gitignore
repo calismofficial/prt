@@ -1,0 +1,21 @@
+# ignore build folder
+build/
+
+# ignore libs
+*.so
+*.a
+*.dll
+*.lib
+
+# ignore log files
+*.log
+
+# ignore .swp files made with vim
+*.swp
+
+# ignore large assets (need to be downloaded seperately) 
+# assets/ 
+# will ignore once assets become too large
+
+# ignore vscode settings
+.vscode/
