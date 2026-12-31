@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
 
 project(
-  omni
+  prt
   VERSION "1.0.0"
   HOMEPAGE_URL ""
-  DESCRIPTION "human detection system"
+  DESCRIPTION "simple project management system"
   LANGUAGES CXX
 )
 

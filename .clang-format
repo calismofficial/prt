@@ -2,7 +2,6 @@ BasedOnStyle: Microsoft
 Language: Cpp
 
 BreakBeforeBraces: Allman
-SpacesInBracedInitializers: true
 
 IndentWidth: 2
 TabWidth: 2

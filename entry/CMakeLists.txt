@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
 add_executable(
-    omni
+    prt
     private/EntryPoint.cpp
 )
