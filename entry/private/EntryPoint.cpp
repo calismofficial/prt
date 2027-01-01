@@ -6,6 +6,7 @@
 #include <string>
 #include <string_view>
 #include <vector>
+#include <algorithm>
 
 int main(int argc, char* argv[])
 {
@@ -13,7 +14,17 @@ int main(int argc, char* argv[])
     std::cout << "Usage: prt <command>\n";
 
   std::vector<std::string> args{};
-  for (std::size_t i = 1; i < argc; ++i)
+  std::vector<std::string> flags{};
+  std::string cmd{ argv[1] };
+  for (std::size_t i = 2; i < argc; ++i)
+  {
+    if (argv[i][0] == '-')
+      flags.push_back(argv[i]);
+    else
+      break;
+  }
+
+  for (std::size_t i = 2; i < argc; ++i)
     args.push_back(argv[i]);
 
   const char* env{ std::getenv("HOME") };
@@ -53,7 +64,6 @@ int main(int argc, char* argv[])
   /// commands to implement:
   /// recent, list, upcoming.
 
-  std::string cmd{ args.front() };
   if (cmd.empty())
     return -3;
 
@@ -70,9 +80,12 @@ int main(int argc, char* argv[])
 
   if (cmd == "add")
   {
-    if (args.size() > 1)
-      for (std::size_t i{ 1 }; i < args.size(); ++i)
-        projects.push_back(args[i]);
+    if (args.size() > 0)
+      for (std::size_t i{ 0 }; i < args.size(); ++i)
+      {
+        if (std::find(projects.begin(), projects.end(), args[i]) == projects.end())
+          projects.push_back(args[i]);
+      }
     else
       std::cout << "Usage: prt add [name of project]\n";
   }
@@ -85,11 +98,22 @@ int main(int argc, char* argv[])
       return 0;
     }
 
-    if (args.size() > 1)
+    if (flags.size() > 0)
+    {
+      for (const auto& f : flags)
+      {
+        if (f == "-a")
+          projects.clear();
+        else
+          std::cout << "invalid flag: " << f << '\n';
+      }
+    }
+
+    if (args.size() > 0)
     {
       std::vector<std::vector<std::string>::iterator> its{};
-      its.reserve(args.size() - 1);
-      for (std::size_t i{ 1 }; i < args.size(); ++i)
+      its.reserve(args.size());
+      for (std::size_t i{ 0 }; i < args.size(); ++i)
       {
         std::vector<std::string>::iterator it{ std::find_if(projects.begin(), projects.end(), [&args, &i](std::string s) { return s == args[i]; }) };
         its.push_back(it);
@@ -103,6 +127,14 @@ int main(int argc, char* argv[])
     }
     else
       std::cout << "Usage: prt remove [name of project]\n";
+  }
+
+  if (cmd == "list")
+  {
+    for (const auto& p : projects)
+      std::cout << p << '\n';
+
+    return 0;
   }
 
   file.open(db_path, std::ios::out | std::ios::trunc);
